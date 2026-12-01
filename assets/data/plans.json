@@ -1,0 +1,41 @@
+[
+  {
+    "id": "funeral-scheme",
+    "price": "M40",
+    "nameKey": "plan_scheme_name",
+    "featuresKeys": [
+      "plan_waiting_period",
+      "plan_scheme_tbc"
+    ]
+  },
+  {
+    "id": "individual-cover",
+    "price": "M50",
+    "nameKey": "plan_individual_name",
+    "featuresKeys": [
+      "plan_individual_f1",
+      "plan_ages_up_to_75",
+      "plan_waiting_period"
+    ]
+  },
+  {
+    "id": "family-cover",
+    "price": "M80",
+    "nameKey": "plan_family_name",
+    "featuresKeys": [
+      "plan_family_f1",
+      "plan_ages_up_to_75",
+      "plan_waiting_period"
+    ]
+  },
+  {
+    "id": "old-age-cover",
+    "price": "M50",
+    "nameKey": "plan_oldage_name",
+    "featuresKeys": [
+      "plan_oldage_f1",
+      "plan_oldage_f2",
+      "plan_waiting_period"
+    ]
+  }
+]

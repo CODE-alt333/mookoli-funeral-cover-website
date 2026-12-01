@@ -1,0 +1,27 @@
+# Internal handoff & archives (excluded from public repo)
+HANDOFF.md
+mookoli-handoff.zip
+*.zip
+
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Vercel local state
+.vercel/
+
+# Dependencies & build outputs
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/

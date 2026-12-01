@@ -1,0 +1,59 @@
+[
+  {
+    "id": "maputsoe",
+    "name": "Maputsoe (Seretse Khama)",
+    "shortLabel": "Maputsoe",
+    "district": "Leribe",
+    "address": "Old MKM Building, Seretse Khama, Ha Nyenye Junction",
+    "phone": "+266 5843 2583",
+    "tel": "+26658432583",
+    "hoursKey": "hours_inline",
+    "lat": null,
+    "lng": null,
+    "mapsUrl": "https://maps.app.goo.gl/YNSckgFptX4Hjza98",
+    "svg": {
+      "cx": 470,
+      "cy": 110,
+      "labelX": 488,
+      "labelY": 106
+    }
+  },
+  {
+    "id": "maseru",
+    "name": "Maseru",
+    "shortLabel": "Maseru (Metcash)",
+    "district": "Maseru",
+    "address": "Metcash Building, Room 126E",
+    "phone": "+266 5782 7494",
+    "tel": "+26657827494",
+    "hoursKey": "hours_inline",
+    "lat": null,
+    "lng": null,
+    "mapsUrl": "https://maps.app.goo.gl/QFm2VRRiH3wJmwmH9",
+    "svg": {
+      "cx": 260,
+      "cy": 250,
+      "labelX": 278,
+      "labelY": 246
+    }
+  },
+  {
+    "id": "qoaling",
+    "name": "Qoaling",
+    "shortLabel": "Qoaling",
+    "district": "Maseru",
+    "address": "Ha Ramohau, Qoaling",
+    "phone": "+266 5934 9611",
+    "tel": "+26659349611",
+    "hoursKey": "hours_inline",
+    "lat": null,
+    "lng": null,
+    "mapsUrl": "https://maps.app.goo.gl/zotxBiC6NMifvd3EA",
+    "svg": {
+      "cx": 330,
+      "cy": 350,
+      "labelX": 348,
+      "labelY": 368
+    }
+  }
+]

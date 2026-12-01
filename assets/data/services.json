@@ -1,0 +1,74 @@
+[
+  {
+    "id": "funeral-policies",
+    "number": "01",
+    "titleKey": "svc_01_title",
+    "descKey": "svc_01_desc",
+    "image": "service-policies",
+    "position": "center"
+  },
+  {
+    "id": "collection-of-deceased",
+    "number": "02",
+    "titleKey": "svc_02_title",
+    "descKey": "svc_02_desc",
+    "image": "service-collection",
+    "position": "60% center"
+  },
+  {
+    "id": "burial-services",
+    "number": "03",
+    "titleKey": "svc_03_title",
+    "descKey": "svc_03_desc",
+    "image": "service-burial",
+    "position": "center"
+  },
+  {
+    "id": "memorial-services",
+    "number": "04",
+    "titleKey": "svc_04_title",
+    "descKey": "svc_04_desc",
+    "image": "service-memorial",
+    "position": "center"
+  },
+  {
+    "id": "casket-sales",
+    "number": "05",
+    "titleKey": "svc_05_title",
+    "descKey": "svc_05_desc",
+    "image": "service-casket",
+    "position": "70% center"
+  },
+  {
+    "id": "tombstones",
+    "number": "06",
+    "titleKey": "svc_06_title",
+    "descKey": "svc_06_desc",
+    "image": "service-tombstones",
+    "position": "center"
+  },
+  {
+    "id": "exhumation",
+    "number": "07",
+    "titleKey": "svc_07_title",
+    "descKey": "svc_07_desc",
+    "image": null,
+    "position": "center"
+  },
+  {
+    "id": "comfort-package",
+    "number": "08",
+    "titleKey": "svc_08_title",
+    "descKey": "svc_08_desc",
+    "image": "service-comfort",
+    "position": "center"
+  },
+  {
+    "id": "tent-chairs-refreshments",
+    "number": "09",
+    "titleKey": "svc_09_title",
+    "descKey": "svc_09_desc",
+    "image": "service-tent-setup",
+    "position": "center"
+  }
+]

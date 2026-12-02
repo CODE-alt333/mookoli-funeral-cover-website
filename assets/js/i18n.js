@@ -61,13 +61,16 @@ export async function setLanguage(lang, { persist = true } = {}) {
 
   document.documentElement.lang = targetLang;
 
-  if (dict.meta_title) {
-    document.title = dict.meta_title;
+  const titleKey = document.body?.getAttribute('data-meta-title') || 'meta_title';
+  const descKey = document.body?.getAttribute('data-meta-desc') || 'meta_description';
+
+  if (dict[titleKey]) {
+    document.title = dict[titleKey];
   }
 
   const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc && dict.meta_description) {
-    metaDesc.setAttribute('content', dict.meta_description);
+  if (metaDesc && dict[descKey]) {
+    metaDesc.setAttribute('content', dict[descKey]);
   }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {

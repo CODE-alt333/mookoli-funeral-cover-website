@@ -51,6 +51,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: light;
@@ -738,6 +742,110 @@ section[id] {
   margin-top: 28px;
 }
 
+/* Subpage Header & Breadcrumb */
+.page-header {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.breadcrumb a:hover {
+  color: var(--blue-dark);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.page-header h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  max-width: 720px;
+}
+
+.page-lead {
+  margin-top: 14px;
+  font-size: 17px;
+  max-width: 640px;
+}
+
+.drawer-link.is-active {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.team-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.team-gallery-photo {
+  height: 300px;
+  object-position: center 20%;
+}
+
+.visit-photo {
+  height: 360px;
+  object-position: center 15%;
+}
+
+.visit-list {
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+  font-size: 15.5px;
+  color: var(--list);
+}
+
+.visit-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.visit-list li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Contact page channels & CTA strip */
+.channel-grid {
+  margin-top: 0;
+}
+
+.channel-meta {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.cta-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cta-strip-title {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.cta-strip-sub {
+  margin-top: 6px;
+}
+
 /* Branch locator */
 .branch-filters {
   display: flex;
@@ -1227,6 +1335,22 @@ section[id] {
     height: 420px;
   }
 
+  .page-header {
+    padding: 64px 0;
+  }
+
+  .page-header h1 {
+    font-size: 44px;
+  }
+
+  .team-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .team-gallery-photo {
+    height: 360px;
+  }
+
   .branch-filters {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1250,8 +1374,25 @@ section[id] {
     height: 380px;
   }
 
+  .map-panel-lg {
+    height: 420px;
+  }
+
+  .visit-photo {
+    height: 440px;
+  }
+
   .form-card {
     padding: 30px;
+  }
+
+  .cta-strip {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .cta-strip .btn {
+    flex: none;
   }
 
   .footer-grid {
@@ -1287,7 +1428,8 @@ section[id] {
     display: none !important;
   }
 
-  .highlights-grid {
+  .highlights-grid,
+  .values-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -1350,6 +1492,19 @@ section[id] {
     height: 420px;
   }
 
+  .page-header {
+    padding: 72px 0;
+  }
+
+  .page-header h1 {
+    font-size: 48px;
+    line-height: 1.12;
+  }
+
+  .page-lead {
+    font-size: 18px;
+  }
+
   .branch-layout {
     grid-template-columns: 1fr 440px;
     gap: 28px;
@@ -1357,6 +1512,14 @@ section[id] {
 
   .map-panel {
     height: 440px;
+  }
+
+  .map-panel-lg {
+    height: 540px;
+  }
+
+  .visit-photo {
+    height: 500px;
   }
 
   .contact-grid {

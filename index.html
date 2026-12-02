@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
@@ -113,8 +114,8 @@
       <nav class="main-nav" aria-label="Primary navigation">
         <a class="nav-link" href="#home" data-nav-section="home" data-i18n="nav_home">Home</a>
         <a class="nav-link" href="about.html" data-nav-section="about" data-i18n="nav_about">About Us</a>
-        <a class="nav-link" href="#plans" data-nav-section="plans" data-i18n="nav_plans">Plans</a>
-        <a class="nav-link" href="#services" data-nav-section="services" data-i18n="nav_services">Services</a>
+        <a class="nav-link" href="plans.html" data-nav-section="plans" data-i18n="nav_plans">Plans</a>
+        <a class="nav-link" href="services.html" data-nav-section="services" data-i18n="nav_services">Services</a>
         <a class="nav-link" href="branches.html" data-nav-section="branches" data-i18n="nav_branches">Branches</a>
         <a class="nav-link" href="contact.html" data-nav-section="contact" data-i18n="nav_contact">Contact</a>
         <button type="button" class="btn btn-primary nav-cta" data-open-quote data-i18n="nav_quote">Get a Quote</button>
@@ -135,8 +136,8 @@
         <nav class="drawer-nav" aria-label="Mobile navigation">
           <a class="drawer-link" href="#home" data-drawer-link data-i18n="nav_home">Home</a>
           <a class="drawer-link" href="about.html" data-drawer-link data-i18n="nav_about">About Us</a>
-          <a class="drawer-link" href="#plans" data-drawer-link data-i18n="nav_plans">Plans</a>
-          <a class="drawer-link" href="#services" data-drawer-link data-i18n="nav_services">Services</a>
+          <a class="drawer-link" href="plans.html" data-drawer-link data-i18n="nav_plans">Plans</a>
+          <a class="drawer-link" href="services.html" data-drawer-link data-i18n="nav_services">Services</a>
           <a class="drawer-link" href="branches.html" data-drawer-link data-i18n="nav_branches">Branches</a>
           <a class="drawer-link" href="contact.html" data-drawer-link data-i18n="nav_contact">Contact</a>
           <a class="drawer-link" href="https://www.facebook.com/MookoliFuneralCover" target="_blank" rel="noopener noreferrer" data-i18n="topbar_facebook">Facebook</a>
@@ -208,7 +209,7 @@
             <small data-i18n="plan_starting_from">starting from</small>
             <ul>
               <li data-i18n="plan_waiting_period">3-month waiting period</li>
-              <li data-i18n="plan_scheme_tbc">[Plan details to be confirmed]</li>
+              <li data-i18n="plan_scheme_tbc">Entry-level M40.00 monthly scheme</li>
             </ul>
           </article>
           <article class="card plan-card reveal">
@@ -216,8 +217,8 @@
             <div class="plan-price">M50</div>
             <small data-i18n="plan_starting_from">starting from</small>
             <ul>
-              <li data-i18n="plan_individual_f1">Cover for one person</li>
-              <li data-i18n="plan_ages_up_to_75">Ages up to 75</li>
+              <li data-i18n="plan_individual_f1">Single cover (Ka bo mong)</li>
+              <li data-i18n="plan_individual_tiers">Letsatsi, Khanya &amp; Mphatlalatsane (up to M30,000)</li>
               <li data-i18n="plan_waiting_period">3-month waiting period</li>
             </ul>
           </article>
@@ -226,8 +227,8 @@
             <div class="plan-price">M80</div>
             <small data-i18n="plan_starting_from">starting from</small>
             <ul>
-              <li data-i18n="plan_family_f1">Cover for your family</li>
-              <li data-i18n="plan_ages_up_to_75">Ages up to 75</li>
+              <li data-i18n="plan_family_f1">Cover for your family (Tsa Lelapa)</li>
+              <li data-i18n="plan_family_tiers">Tsepo, Paballo, Khothatso &amp; Qhobosheane (up to M30,000)</li>
               <li data-i18n="plan_waiting_period">3-month waiting period</li>
             </ul>
           </article>
@@ -236,8 +237,8 @@
             <div class="plan-price">M50</div>
             <small data-i18n="plan_starting_from">starting from</small>
             <ul>
-              <li data-i18n="plan_oldage_f1">For ages 75 and above</li>
-              <li data-i18n="plan_oldage_f2">Maqheku le Maqhekoana</li>
+              <li data-i18n="plan_oldage_f1">Maqheku le Maqhekoana</li>
+              <li data-i18n="plan_oldage_tiers">Matseliso, Poloko &amp; Tlholo (up to M15,000)</li>
               <li data-i18n="plan_waiting_period">3-month waiting period</li>
             </ul>
           </article>
@@ -245,6 +246,7 @@
 
         <div class="plans-cta-wrap">
           <button type="button" class="btn btn-secondary" data-open-quote data-i18n="plans_cta">Get a Quote</button>
+          <a class="plans-cta-link" href="plans.html" data-i18n="plans_view_all">View all plan tiers →</a>
         </div>
       </div>
     </section>
@@ -337,6 +339,11 @@
             </div>
           </article>
         </div>
+
+        <div class="plans-cta-wrap">
+          <button type="button" class="btn btn-secondary" data-open-quote data-i18n="plans_cta">Get a Quote</button>
+          <a class="plans-cta-link" href="services.html" data-i18n="services_view_all">Explore all services &amp; commitments →</a>
+        </div>
       </div>
     </section>
 
@@ -415,30 +422,8 @@
 
         <div class="branch-layout">
           <div class="map-panel reveal" id="branch-map-panel">
-            <svg viewBox="0 0 700 440" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Preview map showing three Mookoli branches" data-i18n-aria="branches_map_aria">
-              <path d="M0 330 C140 290 260 350 400 300 S620 240 700 270" stroke="#fff" stroke-width="14" fill="none"/>
-              <path d="M120 0 C150 140 260 190 300 440" stroke="#fff" stroke-width="10" fill="none"/>
-              <path d="M0 130 C200 160 420 90 700 150" stroke="#fff" stroke-width="8" fill="none"/>
-              <path d="M520 0 C500 120 560 240 620 440" stroke="#fff" stroke-width="8" fill="none"/>
-              <g id="map-pins">
-                <g class="map-pin" data-branch-pin="maputsoe" tabindex="0" role="button" aria-label="Maputsoe (Seretse Khama)">
-                  <circle cx="470" cy="110" r="13" fill="#0A72B8"/>
-                  <circle cx="470" cy="110" r="5" fill="#fff"/>
-                  <text x="488" y="106" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1B2433">Maputsoe</text>
-                </g>
-                <g class="map-pin" data-branch-pin="maseru" tabindex="0" role="button" aria-label="Maseru (Metcash)">
-                  <circle cx="260" cy="250" r="13" fill="#0A72B8"/>
-                  <circle cx="260" cy="250" r="5" fill="#fff"/>
-                  <text x="278" y="246" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1B2433">Maseru (Metcash)</text>
-                </g>
-                <g class="map-pin" data-branch-pin="qoaling" tabindex="0" role="button" aria-label="Qoaling">
-                  <circle cx="330" cy="350" r="13" fill="#0A72B8"/>
-                  <circle cx="330" cy="350" r="5" fill="#fff"/>
-                  <text x="348" y="368" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1B2433">Qoaling</text>
-                </g>
-              </g>
-            </svg>
-            <div class="map-note" data-i18n="branches_map_note">Preview map: the live interactive map arrives in the build</div>
+            <div class="branch-map-canvas" id="branch-map-canvas" role="region" aria-label="Interactive map showing Mookoli Funeral Cover branches" data-i18n-aria="branches_map_aria"></div>
+            <button type="button" class="map-reset-btn" id="map-reset-btn" hidden data-i18n="branches_map_reset">Show all branches</button>
           </div>
 
           <div class="branch-list" id="branch-list">
@@ -545,10 +530,10 @@
           <ul class="footer-links">
             <li><a href="#home" data-i18n="nav_home">Home</a></li>
             <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
-            <li><a href="#plans" data-i18n="nav_plans">Plans</a></li>
-            <li><a href="#services" data-i18n="nav_services">Services</a></li>
+            <li><a href="plans.html" data-i18n="nav_plans">Plans</a></li>
+            <li><a href="services.html" data-i18n="nav_services">Services</a></li>
             <li><a href="branches.html" data-i18n="nav_branches">Branches</a></li>
-            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+            <li><a href="careers.html" data-i18n="nav_careers">Careers</a></li>
           </ul>
         </div>
 
@@ -636,6 +621,7 @@
     </div>
   </div>
 
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

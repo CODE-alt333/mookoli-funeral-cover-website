@@ -3,39 +3,70 @@
     "id": "funeral-scheme",
     "price": "M40",
     "nameKey": "plan_scheme_name",
+    "badgeKey": "plans_badge_entry",
+    "summaryKey": "plans_scheme_summary",
     "featuresKeys": [
       "plan_waiting_period",
       "plan_scheme_tbc"
+    ],
+    "tiers": [
+      {
+        "name": "Mookoli Funeral Scheme",
+        "monthly": "M40.00",
+        "coverKey": "plans_scheme_cover_note"
+      }
     ]
   },
   {
     "id": "individual-cover",
     "price": "M50",
     "nameKey": "plan_individual_name",
+    "badgeKey": "plans_badge_individual",
+    "summaryKey": "plans_individual_summary",
     "featuresKeys": [
       "plan_individual_f1",
-      "plan_ages_up_to_75",
+      "plan_individual_tiers",
       "plan_waiting_period"
+    ],
+    "tiers": [
+      { "name": "Letsatsi", "monthly": "M50.00", "cover": "M10,000" },
+      { "name": "Khanya", "monthly": "M80.00", "cover": "M20,000" },
+      { "name": "Mphatlalatsane", "monthly": "M150.00", "cover": "M30,000" }
     ]
   },
   {
     "id": "family-cover",
     "price": "M80",
     "nameKey": "plan_family_name",
+    "badgeKey": "plans_badge_family",
+    "summaryKey": "plans_family_summary",
     "featuresKeys": [
       "plan_family_f1",
-      "plan_ages_up_to_75",
+      "plan_family_tiers",
       "plan_waiting_period"
+    ],
+    "tiers": [
+      { "name": "Tsepo", "monthly": "M80.00", "cover": "M10,000" },
+      { "name": "Paballo", "monthly": "M125.00", "cover": "M15,000" },
+      { "name": "Khothatso", "monthly": "M180.00", "cover": "M25,000" },
+      { "name": "Qhobosheane", "monthly": "M250.00", "cover": "M30,000" }
     ]
   },
   {
     "id": "old-age-cover",
     "price": "M50",
     "nameKey": "plan_oldage_name",
+    "badgeKey": "plans_badge_oldage",
+    "summaryKey": "plans_oldage_summary",
     "featuresKeys": [
       "plan_oldage_f1",
-      "plan_oldage_f2",
+      "plan_oldage_tiers",
       "plan_waiting_period"
+    ],
+    "tiers": [
+      { "name": "Matseliso", "monthly": "M50.00", "cover": "M8,000" },
+      { "name": "Poloko", "monthly": "M80.00", "cover": "M12,000" },
+      { "name": "Tlholo", "monthly": "M120.00", "cover": "M15,000" }
     ]
   }
 ]

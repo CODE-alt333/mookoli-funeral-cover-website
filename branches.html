@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-meta-title="branches_page_meta_title" data-meta-desc="branches_page_meta_description">
@@ -56,8 +57,8 @@
       <nav class="main-nav" aria-label="Primary navigation">
         <a class="nav-link" href="index.html" data-i18n="nav_home">Home</a>
         <a class="nav-link" href="about.html" data-i18n="nav_about">About Us</a>
-        <a class="nav-link" href="index.html#plans" data-i18n="nav_plans">Plans</a>
-        <a class="nav-link" href="index.html#services" data-i18n="nav_services">Services</a>
+        <a class="nav-link" href="plans.html" data-i18n="nav_plans">Plans</a>
+        <a class="nav-link" href="services.html" data-i18n="nav_services">Services</a>
         <a class="nav-link is-active" href="branches.html" aria-current="page" data-i18n="nav_branches">Branches</a>
         <a class="nav-link" href="contact.html" data-i18n="nav_contact">Contact</a>
         <button type="button" class="btn btn-primary nav-cta" data-open-quote data-i18n="nav_quote">Get a Quote</button>
@@ -78,8 +79,8 @@
         <nav class="drawer-nav" aria-label="Mobile navigation">
           <a class="drawer-link" href="index.html" data-drawer-link data-i18n="nav_home">Home</a>
           <a class="drawer-link" href="about.html" data-drawer-link data-i18n="nav_about">About Us</a>
-          <a class="drawer-link" href="index.html#plans" data-drawer-link data-i18n="nav_plans">Plans</a>
-          <a class="drawer-link" href="index.html#services" data-drawer-link data-i18n="nav_services">Services</a>
+          <a class="drawer-link" href="plans.html" data-drawer-link data-i18n="nav_plans">Plans</a>
+          <a class="drawer-link" href="services.html" data-drawer-link data-i18n="nav_services">Services</a>
           <a class="drawer-link is-active" href="branches.html" aria-current="page" data-drawer-link data-i18n="nav_branches">Branches</a>
           <a class="drawer-link" href="contact.html" data-drawer-link data-i18n="nav_contact">Contact</a>
           <a class="drawer-link" href="https://www.facebook.com/MookoliFuneralCover" target="_blank" rel="noopener noreferrer" data-i18n="topbar_facebook">Facebook</a>
@@ -141,30 +142,8 @@
 
         <div class="branch-layout">
           <div class="map-panel map-panel-lg reveal" id="branch-map-panel">
-            <svg viewBox="0 0 700 440" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Preview map showing three Mookoli branches" data-i18n-aria="branches_map_aria">
-              <path d="M0 330 C140 290 260 350 400 300 S620 240 700 270" stroke="#fff" stroke-width="14" fill="none"/>
-              <path d="M120 0 C150 140 260 190 300 440" stroke="#fff" stroke-width="10" fill="none"/>
-              <path d="M0 130 C200 160 420 90 700 150" stroke="#fff" stroke-width="8" fill="none"/>
-              <path d="M520 0 C500 120 560 240 620 440" stroke="#fff" stroke-width="8" fill="none"/>
-              <g id="map-pins">
-                <g class="map-pin" data-branch-pin="maputsoe" tabindex="0" role="button" aria-label="Maputsoe (Seretse Khama)">
-                  <circle cx="470" cy="110" r="13" fill="#0A72B8"/>
-                  <circle cx="470" cy="110" r="5" fill="#fff"/>
-                  <text x="488" y="106" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1B2433">Maputsoe</text>
-                </g>
-                <g class="map-pin" data-branch-pin="maseru" tabindex="0" role="button" aria-label="Maseru (Metcash)">
-                  <circle cx="260" cy="250" r="13" fill="#0A72B8"/>
-                  <circle cx="260" cy="250" r="5" fill="#fff"/>
-                  <text x="278" y="246" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1B2433">Maseru (Metcash)</text>
-                </g>
-                <g class="map-pin" data-branch-pin="qoaling" tabindex="0" role="button" aria-label="Qoaling">
-                  <circle cx="330" cy="350" r="13" fill="#0A72B8"/>
-                  <circle cx="330" cy="350" r="5" fill="#fff"/>
-                  <text x="348" y="368" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1B2433">Qoaling</text>
-                </g>
-              </g>
-            </svg>
-            <div class="map-note" data-i18n="branches_map_note">Preview map: the live interactive map arrives in the build</div>
+            <div class="branch-map-canvas" id="branch-map-canvas" role="region" aria-label="Interactive map showing Mookoli Funeral Cover branches" data-i18n-aria="branches_map_aria"></div>
+            <button type="button" class="map-reset-btn" id="map-reset-btn" hidden data-i18n="branches_map_reset">Show all branches</button>
           </div>
 
           <div class="branch-list" id="branch-list">
@@ -240,10 +219,10 @@
           <ul class="footer-links">
             <li><a href="index.html" data-i18n="nav_home">Home</a></li>
             <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
-            <li><a href="index.html#plans" data-i18n="nav_plans">Plans</a></li>
-            <li><a href="index.html#services" data-i18n="nav_services">Services</a></li>
+            <li><a href="plans.html" data-i18n="nav_plans">Plans</a></li>
+            <li><a href="services.html" data-i18n="nav_services">Services</a></li>
             <li><a href="branches.html" data-i18n="nav_branches">Branches</a></li>
-            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+            <li><a href="careers.html" data-i18n="nav_careers">Careers</a></li>
           </ul>
         </div>
 
@@ -331,6 +310,7 @@
     </div>
   </div>
 
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

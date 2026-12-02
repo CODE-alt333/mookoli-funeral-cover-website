@@ -1,6 +1,7 @@
 import { initI18n, t, onLanguageChange } from './i18n.js';
 import { initNavigation } from './nav.js';
 import { initBranches } from './branches.js';
+import { initCareers } from './careers.js';
 import { initForms } from './forms.js';
 
 function initDynamicYear() {
@@ -63,8 +64,42 @@ function initQuoteModal() {
     ).filter((el) => el.offsetParent !== null);
   }
 
+  function applyPreselection(trigger) {
+    if (!trigger) return;
+    const planId = trigger.getAttribute('data-quote-plan');
+    const serviceId = trigger.getAttribute('data-quote-service');
+    const tierNote = trigger.getAttribute('data-quote-tier');
+    const planSelect = modal.querySelector('#modal-plan');
+    const serviceSelect = modal.querySelector('#modal-service');
+    const messageInput = modal.querySelector('#modal-message');
+
+    if (planSelect && planId) {
+      planSelect.value = planId;
+    }
+
+    if (serviceSelect && serviceId) {
+      serviceSelect.value = serviceId;
+    }
+
+    if (messageInput && tierNote) {
+      const currentVal = messageInput.value.trim();
+      if (!currentVal || messageInput.dataset.autoTier === 'true') {
+        messageInput.value = tierNote;
+        messageInput.dataset.autoTier = 'true';
+      }
+    }
+  }
+
+  const messageEl = modal.querySelector('#modal-message');
+  if (messageEl) {
+    messageEl.addEventListener('input', () => {
+      messageEl.dataset.autoTier = 'false';
+    });
+  }
+
   function openModal(trigger) {
     lastTrigger = trigger || document.activeElement;
+    applyPreselection(trigger);
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
 
@@ -119,6 +154,53 @@ function initQuoteModal() {
         event.preventDefault();
         first.focus();
       }
+    }
+  });
+}
+
+function initPamphletModal() {
+  const modal = document.getElementById('pamphlet-modal');
+  const closeBtn = document.getElementById('pamphlet-close-btn');
+  const openButtons = document.querySelectorAll('[data-open-pamphlet]');
+  if (!modal) return;
+
+  let lastTrigger = null;
+
+  function openModal(trigger) {
+    lastTrigger = trigger || document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) {
+      window.requestAnimationFrame(() => closeBtn.focus());
+    }
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  openButtons.forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn));
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!modal.hidden && event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
     }
   });
 }
@@ -220,6 +302,7 @@ async function bootstrap() {
   initDynamicYear();
   initNavigation();
   initQuoteModal();
+  initPamphletModal();
   initScrollReveals();
 
   await initI18n();
@@ -227,6 +310,7 @@ async function bootstrap() {
     renderPlansFromData(),
     renderServicesFromData(),
     initBranches(),
+    initCareers(),
     initForms(),
   ]);
 }

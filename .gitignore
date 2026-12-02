@@ -25,3 +25,7 @@ dist/
 Thumbs.db
 Desktop.ini
 .vscode/
+
+# AI Studio temporary uploads & metadata
+.aistudio/
+public/assets/aistudio/

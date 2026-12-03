@@ -947,8 +947,31 @@ section[id] {
   object-position: center 20%;
 }
 
-.about-p2 {
+.about-p2,
+.about-story-p {
   margin-top: 14px;
+}
+
+.mission-block {
+  margin-top: 22px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border-left: 3px solid var(--purple);
+  border-radius: 0 12px 12px 0;
+}
+
+.mission-eyebrow {
+  margin-bottom: 6px;
+}
+
+.mission-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.about-more-wrap {
+  margin: 18px 0 0;
 }
 
 .signature-block {

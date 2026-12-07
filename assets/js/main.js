@@ -3,6 +3,7 @@ import { initNavigation } from './nav.js';
 import { initBranches } from './branches.js';
 import { initCareers } from './careers.js';
 import { initForms } from './forms.js';
+import { escapeHtml, sanitizeAssetSlug, sanitizeObjectPosition } from './sanitize.js';
 
 function initDynamicYear() {
   const yearEl = document.getElementById('current-year');
@@ -205,11 +206,7 @@ function initPamphletModal() {
   });
 }
 
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
+
 
 async function renderPlansFromData() {
   const grid = document.getElementById('plans-grid');
@@ -267,7 +264,8 @@ async function renderServicesFromData() {
   const render = () => {
     grid.innerHTML = services
       .map((svc) => {
-        if (!svc.image) {
+        const safeImage = sanitizeAssetSlug(svc.image);
+        if (!safeImage) {
           return `
             <article class="card svc-card svc-gradient reveal is-visible">
               <div class="svc-body">
@@ -278,9 +276,10 @@ async function renderServicesFromData() {
             </article>
           `;
         }
+        const safePos = sanitizeObjectPosition(svc.position);
         return `
           <article class="card svc-card svc-photo reveal is-visible">
-            <img class="svc-bg" src="assets/img/${escapeHtml(svc.image)}.jpg" alt="" loading="lazy" decoding="async" style="object-position: ${escapeHtml(svc.position || 'center')}">
+            <img class="svc-bg" src="assets/img/${escapeHtml(safeImage)}.jpg" alt="" loading="lazy" decoding="async" style="object-position: ${escapeHtml(safePos)}">
             <div class="svc-overlay" aria-hidden="true"></div>
             <div class="svc-body">
               <div class="svc-num">${escapeHtml(svc.number)}</div>

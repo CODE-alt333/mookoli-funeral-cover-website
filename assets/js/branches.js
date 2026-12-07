@@ -1,16 +1,11 @@
 import { t, onLanguageChange } from './i18n.js';
+import { escapeHtml, sanitizeUrl, sanitizeTel, escapeSelectorValue } from './sanitize.js';
 
 let branches = [];
 let selectedBranchId = null;
 let nearestBranchInfo = null;
 let leafletMap = null;
 const markersById = new Map();
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = String(text ?? '');
-  return div.innerHTML;
-}
 
 function haversineKm(lat1, lng1, lat2, lng2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
@@ -39,13 +34,22 @@ function createPinIcon(isSelected) {
 }
 
 function buildPopupHtml(branch) {
+  const safeTel = sanitizeTel(branch.tel);
+  const safeMapsUrl = sanitizeUrl(branch.mapsUrl);
+  const phoneMarkup = safeTel
+    ? `<a href="tel:${escapeHtml(safeTel)}">${escapeHtml(branch.phone)}</a>`
+    : escapeHtml(branch.phone);
+  const dirMarkup = safeMapsUrl
+    ? `<p class="map-popup-dir"><a href="${escapeHtml(safeMapsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('branches_directions'))}</a></p>`
+    : '';
+
   return `
     <div class="map-popup">
       <strong class="map-popup-title">${escapeHtml(branch.name)}</strong>
       <p class="map-popup-line">${escapeHtml(branch.address)}</p>
-      <p class="map-popup-line"><a href="tel:${escapeHtml(branch.tel)}">${escapeHtml(branch.phone)}</a></p>
+      <p class="map-popup-line">${phoneMarkup}</p>
       <p class="map-popup-line">${escapeHtml(t(branch.hoursKey))}</p>
-      <p class="map-popup-dir"><a href="${escapeHtml(branch.mapsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('branches_directions'))}</a></p>
+      ${dirMarkup}
     </div>
   `;
 }
@@ -138,7 +142,9 @@ function initLeafletMap() {
     marker.bindPopup(buildPopupHtml(branch));
     marker.on('click', () => {
       syncSelection(branch.id, { panMap: false });
-      const card = document.querySelector(`.branch-card[data-branch-id="${branch.id}"]`);
+      const card = document.querySelector(
+        `.branch-card[data-branch-id="${escapeSelectorValue(branch.id)}"]`
+      );
       if (card) {
         card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -172,15 +178,23 @@ function renderBranchCards(list) {
   container.innerHTML = list
     .map((branch) => {
       const highlighted = branch.id === selectedBranchId ? ' is-highlighted' : '';
+      const safeTel = sanitizeTel(branch.tel);
+      const safeMapsUrl = sanitizeUrl(branch.mapsUrl);
+      const phoneMarkup = safeTel
+        ? `<a class="branch-phone" href="tel:${escapeHtml(safeTel)}">${escapeHtml(branch.phone)}</a>`
+        : escapeHtml(branch.phone);
+      const dirMarkup = safeMapsUrl
+        ? `<p class="branch-dir-wrap">
+            <a class="branch-dir" href="${escapeHtml(safeMapsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('branches_directions'))}</a>
+          </p>`
+        : '';
       return `
         <article class="branch-card${highlighted}" data-branch-id="${escapeHtml(branch.id)}">
           <h3>${escapeHtml(branch.name)}</h3>
           <p>${escapeHtml(branch.address)}</p>
-          <p><a class="branch-phone" href="tel:${escapeHtml(branch.tel)}">${escapeHtml(branch.phone)}</a></p>
+          <p>${phoneMarkup}</p>
           <p>${escapeHtml(t(branch.hoursKey))}</p>
-          <p class="branch-dir-wrap">
-            <a class="branch-dir" href="${escapeHtml(branch.mapsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('branches_directions'))}</a>
-          </p>
+          ${dirMarkup}
         </article>
       `;
     })

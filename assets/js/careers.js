@@ -1,10 +1,5 @@
 import { t, getCurrentLanguage, onLanguageChange } from './i18n.js';
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = String(text ?? '');
-  return div.innerHTML;
-}
+import { escapeHtml, sanitizeUrl } from './sanitize.js';
 
 function localizedField(vacancy, baseKey, fallback = '') {
   const lang = getCurrentLanguage();
@@ -50,7 +45,9 @@ function renderVacancies(vacancies) {
       const requirements = localizedField(vacancy, 'requirements', []);
       const docLabel = localizedField(vacancy, 'documentLabel') || t('careers_download_pdf');
       const closingDate = vacancy.closingDate || '';
-      const documentUrl = vacancy.documentUrl || vacancy.pdfUrl || '';
+      const documentUrl = sanitizeUrl(vacancy.documentUrl || vacancy.pdfUrl || '', {
+        allowRelative: true,
+      });
 
       const metaParts = [department, location, type].filter(Boolean);
 

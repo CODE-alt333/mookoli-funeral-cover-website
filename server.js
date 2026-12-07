@@ -12,8 +12,16 @@ const HOST = '0.0.0.0';
 app.disable('x-powered-by');
 
 app.use((_req, res, next) => {
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'"
+  );
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader(
+    'Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(self), payment=(), usb=()'
+  );
   next();
 });
 
@@ -40,6 +48,12 @@ app.use((req, res, next) => {
     BLOCKED_STATIC_PATHS.has(normalized) ||
     normalized.startsWith('/node_modules/') ||
     normalized === '/node_modules' ||
+    normalized.startsWith('/scripts/') ||
+    normalized === '/scripts' ||
+    normalized.startsWith('/dist/') ||
+    normalized === '/dist' ||
+    normalized.startsWith('/public/') ||
+    normalized === '/public' ||
     normalized.includes('/.')
   ) {
     return res.status(404).send('Not found');

@@ -66,11 +66,32 @@ export async function setLanguage(lang, { persist = true } = {}) {
 
   if (dict[titleKey]) {
     document.title = dict[titleKey];
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', dict[titleKey]);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', dict[titleKey]);
   }
 
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && dict[descKey]) {
     metaDesc.setAttribute('content', dict[descKey]);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', dict[descKey]);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', dict[descKey]);
+  }
+
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) {
+    ogLocale.setAttribute('content', targetLang === 'st' ? 'st_LS' : 'en_LS');
+  }
+
+  if (window.location.origin && window.location.origin !== 'null') {
+    const cleanPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/';
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl && canonicalEl.getAttribute('href')?.startsWith('/')) {
+      canonicalEl.setAttribute('href', `${window.location.origin}${cleanPath}`);
+    }
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl && ogUrlEl.getAttribute('content')?.startsWith('/')) {
+      ogUrlEl.setAttribute('content', `${window.location.origin}${cleanPath}`);
+    }
   }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {

@@ -34,7 +34,8 @@ Forms forward client submissions (receive-only) to `mookolifuneralcover@gmail.co
 
 ## Pending Client / Post-Launch Wiring
 
-1. **Formspree Domain Lock (after publishing):** In Formspree **Settings**, restrict form `xdezoqar` to your live production domain so other websites cannot submit to your quota.
-2. **Final Domain Sitemap (after publishing):** Update relative `<loc>` paths in `sitemap.xml` to full `https://...` URLs using your live domain.
-3. **Sesotho Review:** Have a native Sesotho speaker review `assets/i18n/st.json` across all pages.
-4. **Vacancies (when hiring):** Add open roles and PDF notice links (`documentUrl`) in `assets/data/vacancies.json`.
+1. **Google Search Console Indexing (after publishing):** Verify your live site at `search.google.com/search-console` (optionally set `GOOGLE_SITE_VERIFICATION` in Vercel Environment Variables and redeploy), submit `https://<your-domain>/sitemap.xml` (URLs are auto-populated during Vercel build via `VERCEL_PROJECT_PRODUCTION_URL` or an optional `SITE_URL` override), and click **Request Indexing** on the homepage.
+2. **Google Business Profile & Backlinks:** Create/claim Google Business Profiles for Maputsoe, Maseru, and Qoaling and add the website link to Mookoli's Facebook page (`facebook.com/MookoliFuneralCover`).
+3. **Formspree Domain Lock (after publishing):** In Formspree **Settings**, restrict form `xdezoqar` to your live production domain so other websites cannot submit to your quota.
+4. **Sesotho Review:** Have a native Sesotho speaker review `assets/i18n/st.json` across all pages.
+5. **Vacancies (when hiring):** Add open roles and PDF notice links (`documentUrl`) in `assets/data/vacancies.json`.

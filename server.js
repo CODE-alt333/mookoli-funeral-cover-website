@@ -9,6 +9,44 @@ const app = express();
 const PORT = 3000;
 const HOST = '0.0.0.0';
 
+app.disable('x-powered-by');
+
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+const BLOCKED_STATIC_PATHS = new Set([
+  '/server.js',
+  '/package.json',
+  '/package-lock.json',
+  '/bun.lock',
+  '/bun.lockb',
+  '/vercel.json',
+  '/readme.md',
+  '/handoff.md',
+]);
+
+app.use((req, res, next) => {
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(req.path || '/');
+  } catch {
+    return res.status(400).send('Bad request');
+  }
+  const normalized = path.posix.normalize(decodedPath).replace(/\/+$/, '').toLowerCase() || '/';
+  if (
+    BLOCKED_STATIC_PATHS.has(normalized) ||
+    normalized.startsWith('/node_modules/') ||
+    normalized === '/node_modules' ||
+    normalized.includes('/.')
+  ) {
+    return res.status(404).send('Not found');
+  }
+  return next();
+});
+
 app.use(
   '/assets/vendor/leaflet',
   express.static(path.join(__dirname, 'node_modules/leaflet/dist'))
